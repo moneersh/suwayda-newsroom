@@ -1,0 +1,434 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* SNA Theme - Light Mode (Black + Deep Red) */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    /* Deep Red/Maroon - Brand Primary */
+    --primary: 355 65% 33%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light gray for Secondary */
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Black Accent */
+    --accent: 0 0% 9%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 89%;
+    --input: 0 0% 89%;
+    --ring: 355 65% 33%;
+
+    --radius: 0.5rem;
+
+    /* News-specific colors */
+    --breaking: 355 65% 33%;
+    --breaking-foreground: 0 0% 100%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 9%;
+    --info: 200 80% 50%;
+    --info-foreground: 0 0% 100%;
+
+    /* Status colors */
+    --draft: 0 0% 65%;
+    --in-review: 38 92% 50%;
+    --published: 142 76% 36%;
+
+    /* Sidebar - Dark with red accent */
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 355 65% 33%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 355 65% 33%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 9%) 0%, hsl(0 0% 18%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(355 65% 33%) 0%, hsl(355 65% 40%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(0 0% 98%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 9% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 9% / 0.1), 0 2px 4px -2px hsl(0 0% 9% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 9% / 0.1), 0 4px 6px -4px hsl(0 0% 9% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(0 0% 9% / 0.1), 0 8px 10px -6px hsl(0 0% 9% / 0.1);
+    --shadow-glow: 0 0 20px hsl(355 65% 33% / 0.3);
+
+    /* Typography */
+    --font-heading: 'Merriweather', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-arabic: 'Cairo', sans-serif;
+  }
+
+  .dark {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 355 65% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 0 0% 98%;
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 355 65% 45%;
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 355 65% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 10%;
+    --sidebar-ring: 355 65% 45%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 9%) 0%, hsl(0 0% 15%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 9%) 0%, hsl(0 0% 6%) 100%);
+  }
+
+  /* RTL Support */
+  [dir="rtl"] {
+    font-family: var(--font-arabic), var(--font-body), system-ui, sans-serif;
+  }
+
+  [dir="ltr"] {
+    font-family: var(--font-body), system-ui, sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, 
+  [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6 {
+    font-family: var(--font-arabic);
+  }
+}
+
+@layer utilities {
+  /* News-specific animations */
+  @keyframes slide-in-from-top {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-breaking {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-in {
+    animation: slide-in-from-top 0.3s ease-out;
+  }
+
+  .animate-pulse-breaking {
+    animation: pulse-breaking 2s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.4s ease-out;
+  }
+
+  /* Breaking news ticker */
+  @keyframes ticker {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  .animate-ticker {
+    animation: ticker 20s linear infinite;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* News card hover effect */
+  .news-card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .news-card-hover:hover {
+    @apply shadow-lg -translate-y-1;
+  }
+
+  /* RTL specific utilities */
+  .rtl-flip {
+    transform: scaleX(-1);
+  }
+
+  [dir="rtl"] .rtl-flip {
+    transform: scaleX(1);
+  }
+
+  /* Prose styling for articles */
+  .prose-news {
+    @apply text-foreground leading-relaxed;
+  }
+
+  .prose-news p {
+    @apply mb-4;
+  }
+
+  .prose-news h2 {
+    @apply text-2xl font-bold mt-8 mb-4;
+  }
+
+  .prose-news h3 {
+    @apply text-xl font-semibold mt-6 mb-3;
+  }
+
+  .prose-news ul, .prose-news ol {
+    @apply mb-4 ps-6;
+  }
+
+  .prose-news li {
+    @apply mb-2;
+  }
+
+  .prose-news blockquote {
+    @apply border-s-4 border-accent ps-4 italic my-6;
+  }
+
+  /* Status badge colors */
+  .status-draft {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  .status-in-review {
+    @apply bg-warning/20 text-warning;
+  }
+
+  .status-published {
+    @apply bg-success/20 text-success;
+  }
+}
+
+/* TipTap Editor Styles */
+.ProseMirror {
+  @apply min-h-[300px] outline-none p-4;
+  line-height: 1.8;
+}
+
+.ProseMirror p {
+  @apply mb-5;
+}
+
+.ProseMirror h1 {
+  @apply text-3xl font-bold mb-5 mt-8;
+}
+
+.ProseMirror h2 {
+  @apply text-2xl font-bold mb-4 mt-8;
+}
+
+.ProseMirror h3 {
+  @apply text-xl font-semibold mb-3 mt-6;
+}
+
+.ProseMirror ul, .ProseMirror ol {
+  @apply mb-5 ps-6;
+}
+
+.ProseMirror li {
+  @apply mb-2;
+}
+
+.ProseMirror blockquote {
+  @apply border-s-4 border-primary ps-4 italic my-6 text-muted-foreground;
+}
+
+.ProseMirror:focus {
+  @apply outline-none ring-2 ring-ring ring-offset-2 rounded-md;
+}
+
+/* Links inside editor and published articles — clearly visible */
+.ProseMirror a,
+.prose a,
+.prose-news a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.ProseMirror a:hover,
+.prose a:hover,
+.prose-news a:hover {
+  color: hsl(var(--primary) / 0.75);
+  text-decoration-thickness: 2px;
+}
+.ProseMirror img,
+.prose img,
+.editor-inline-image {
+  @apply rounded-lg my-6 mx-auto;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Inline video embeds */
+.ProseMirror iframe,
+.prose iframe,
+.editor-inline-video {
+  @apply rounded-lg my-6 mx-auto;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: auto;
+}
+
+/* Magazine-style prose for published articles */
+.prose p {
+  line-height: 1.9;
+  @apply mb-5;
+}
+
+.prose h2 {
+  @apply text-2xl font-bold mt-10 mb-4;
+}
+
+.prose h3 {
+  @apply text-xl font-semibold mt-8 mb-3;
+}
+
+.prose blockquote {
+  @apply border-s-4 border-primary ps-5 italic my-8 text-muted-foreground;
+}
+
+.prose ul, .prose ol {
+  @apply mb-5 ps-6;
+}
+
+.prose li {
+  @apply mb-2;
+}
+
+/* Hide scrollbars for horizontal chip rails */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Featured (pinned) category chip — shimmer + reduced-motion support */
+.featured-chip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    hsl(var(--primary) / 0.18) 50%,
+    transparent 100%
+  );
+  animation: featured-shimmer 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-chip,
+  .featured-chip::before,
+  .featured-chip .featured-star {
+    animation: none !important;
+  }
+}
